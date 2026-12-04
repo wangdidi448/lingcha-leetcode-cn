@@ -1,7 +1,7 @@
 'use strict';
 const vscode = require('vscode');
 const { Client, ApiError, LANGS } = require('./lib/api');
-const { ListProvider, ProblemNode } = require('./lib/tree');
+const { ListProvider, ProblemNode, DiffDecorationProvider } = require('./lib/tree');
 const problem = require('./lib/problem');
 const { LensProvider, parseFile, inCodeRoot } = require('./lib/codelens');
 const result = require('./lib/result');
@@ -41,6 +41,7 @@ function activate(context) {
     const provider = new ListProvider();
     const tree = vscode.window.createTreeView('lingcha.lists', { treeDataProvider: provider, showCollapseAll: true, canSelectMany: false });
     context.subscriptions.push(tree);
+    context.subscriptions.push(vscode.window.registerFileDecorationProvider(new DiffDecorationProvider()));
 
     // 状态栏
     const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
@@ -352,11 +353,11 @@ function activate(context) {
     (async () => {
         provider.refresh();
         const has = await api.load();
-        if (!has) { setSignedIn(false); return; }
+        if (!has) { setSignedIn(false); await loadProblems(false); return; }
         setSignedIn(true, '');
         try {
             const u = await api.userStatus();
-            if (!u || !u.isSignedIn) { await api.clear(); setSignedIn(false); return; }
+            if (!u || !u.isSignedIn) { await api.clear(); setSignedIn(false); await loadProblems(false); return; }
             setSignedIn(true, u.username);
             await loadProblems(false);
         } catch (e) {
