@@ -61,7 +61,5 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 Remove-Item -LiteralPath $stage -Recurse -Force
 Write-Output "已打包：$vsix ($([math]::Round((Get-Item $vsix).Length/1KB)) KB)"
 
-# 先清掉手工复制过的目录（避免重复），再通过 VS Code CLI 安装
-$manual = Join-Path $env:USERPROFILE ".vscode\extensions\$($pkg.publisher).$($pkg.name)-$version"
-if (Test-Path $manual) { Remove-Item -LiteralPath $manual -Recurse -Force }
-code --install-extension $vsix
+# 通过 VS Code CLI 安装（VS Code 正在运行时同一版本会提示重启，此时不会影响已安装的版本）
+code --install-extension $vsix --force

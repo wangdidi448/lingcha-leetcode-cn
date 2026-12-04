@@ -5,7 +5,9 @@ $pkg = Get-Content (Join-Path $src "package.json") -Raw | ConvertFrom-Json
 $dst = Join-Path $HOME ".vscode/extensions/$($pkg.publisher).$($pkg.name)-$($pkg.version)"
 if (Test-Path $dst) { Remove-Item -LiteralPath $dst -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
-Copy-Item -Path (Join-Path $src "*") -Destination $dst -Recurse -Force
-Get-ChildItem -LiteralPath $dst -Filter *.vsix | Remove-Item -Force
+# 只复制插件运行需要的文件，跳过 git 仓库元数据、安装包和脚本
+Get-ChildItem -LiteralPath $src -Force | Where-Object {
+    $_.Name -notin @('.git', '.gitignore', '.vscode', 'install.ps1', 'build-vsix.ps1') -and $_.Extension -ne '.vsix'
+} | Copy-Item -Destination $dst -Recurse -Force
 Write-Output "已安装到 $dst"
 Write-Output "请在 VS Code 中执行：Ctrl+Shift+P → Developer: Reload Window"
