@@ -1,0 +1,356 @@
+{
+  "name": "leetcode-cn",
+  "displayName": "灵茶题单 · LeetCode CN",
+  "description": "灵茶山艾府题单（12 个题单 / 2700+ 题）+ leetcode.cn 登录、题面预览、代码生成、测试与提交，一站式刷题。",
+  "version": "0.1.6",
+  "publisher": "lingcha",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wangdidi448/lingcha-leetcode-cn"
+  },
+  "homepage": "https://github.com/wangdidi448/lingcha-leetcode-cn#readme",
+  "bugs": {
+    "url": "https://github.com/wangdidi448/lingcha-leetcode-cn/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "leetcode",
+    "leetcode-cn",
+    "灵茶山艾府",
+    "题单"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:lingcha.signIn",
+    "onCommand:lingcha.search"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "lingcha",
+          "title": "灵茶题单",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "lingcha": [
+        {
+          "id": "lingcha.lists",
+          "name": "题单（按推荐顺序）",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "lingcha.lists",
+        "contents": "尚未登录 leetcode.cn。登录后可显示做题进度并直接提交代码。\n[登录](command:lingcha.signIn)",
+        "when": "!lingcha.signedIn"
+      }
+    ],
+    "commands": [
+      {
+        "command": "lingcha.signIn",
+        "title": "登录 leetcode.cn",
+        "category": "灵茶题单",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "lingcha.signOut",
+        "title": "退出登录",
+        "category": "灵茶题单",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "lingcha.account",
+        "title": "账号：刷新状态 / 退出登录",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.openFileInBrowser",
+        "title": "在浏览器中打开当前文件对应的题目",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.submissions",
+        "title": "查看当前题目的提交记录",
+        "category": "灵茶题单",
+        "icon": "$(history)"
+      },
+      {
+        "command": "lingcha.showSubmissionsOf",
+        "title": "查看该题的提交记录",
+        "category": "灵茶题单",
+        "icon": "$(history)"
+      },
+      {
+        "command": "lingcha.open",
+        "title": "打开题目",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.openWith",
+        "title": "用其他语言打开…",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.openInBrowser",
+        "title": "在浏览器中打开",
+        "category": "灵茶题单",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "lingcha.showSolution",
+        "title": "查看题解",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.copyLink",
+        "title": "复制题目链接",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.search",
+        "title": "搜索题单中的题目",
+        "category": "灵茶题单",
+        "icon": "$(search)"
+      },
+      {
+        "command": "lingcha.refresh",
+        "title": "刷新做题状态",
+        "category": "灵茶题单",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "lingcha.toggleHideSolved",
+        "title": "隐藏 / 显示已通过的题",
+        "category": "灵茶题单",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "lingcha.setDefaultLanguage",
+        "title": "设置默认语言",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.test",
+        "title": "运行示例测试",
+        "category": "灵茶题单",
+        "icon": "$(play)"
+      },
+      {
+        "command": "lingcha.submit",
+        "title": "提交",
+        "category": "灵茶题单",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "lingcha.preview",
+        "title": "预览题目",
+        "category": "灵茶题单"
+      },
+      {
+        "command": "lingcha.openListInBrowser",
+        "title": "在浏览器中查看原题单",
+        "category": "灵茶题单"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "lingcha.test",
+          "when": "lingcha.codeFile",
+          "group": "navigation@1"
+        },
+        {
+          "command": "lingcha.submit",
+          "when": "lingcha.codeFile",
+          "group": "navigation@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "lingcha.search",
+          "when": "view == lingcha.lists",
+          "group": "navigation@1"
+        },
+        {
+          "command": "lingcha.refresh",
+          "when": "view == lingcha.lists",
+          "group": "navigation@2"
+        },
+        {
+          "command": "lingcha.toggleHideSolved",
+          "when": "view == lingcha.lists",
+          "group": "navigation@3"
+        },
+        {
+          "command": "lingcha.signIn",
+          "when": "view == lingcha.lists && !lingcha.signedIn",
+          "group": "navigation@4"
+        },
+        {
+          "command": "lingcha.signOut",
+          "when": "view == lingcha.lists && lingcha.signedIn",
+          "group": "navigation@4"
+        },
+        {
+          "command": "lingcha.setDefaultLanguage",
+          "when": "view == lingcha.lists",
+          "group": "2_lingcha"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "lingcha.openWith",
+          "when": "view == lingcha.lists && viewItem =~ /problem/",
+          "group": "inline@1"
+        },
+        {
+          "command": "lingcha.openInBrowser",
+          "when": "view == lingcha.lists && viewItem =~ /problem/",
+          "group": "inline@2"
+        },
+        {
+          "command": "lingcha.showSubmissionsOf",
+          "when": "view == lingcha.lists && viewItem =~ /problem/",
+          "group": "inline@3"
+        },
+        {
+          "command": "lingcha.showSolution",
+          "when": "view == lingcha.lists && viewItem =~ /problem/",
+          "group": "1_lingcha@1"
+        },
+        {
+          "command": "lingcha.copyLink",
+          "when": "view == lingcha.lists && viewItem =~ /problem/",
+          "group": "1_lingcha@2"
+        },
+        {
+          "command": "lingcha.refresh",
+          "when": "view == lingcha.lists",
+          "group": "2_lingcha@1"
+        },
+        {
+          "command": "lingcha.openListInBrowser",
+          "when": "view == lingcha.lists && viewItem == list",
+          "group": "1_lingcha@1"
+        }
+      ],
+      "commandPalette": [        {
+          "command": "lingcha.open",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.openWith",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.openInBrowser",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.showSolution",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.copyLink",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.openListInBrowser",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.account",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.openFileInBrowser",
+          "when": "false"
+        },
+        {
+          "command": "lingcha.showSubmissionsOf",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "lingcha.submit",
+        "key": "ctrl+enter",
+        "when": "lingcha.codeFile && editorTextFocus"
+      },
+      {
+        "command": "lingcha.test",
+        "key": "ctrl+shift+enter",
+        "when": "lingcha.codeFile && editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "灵茶题单",
+      "properties": {
+        "lingcha.codeFolder": {
+          "type": "string",
+          "default": "code",
+          "description": "生成的代码文件保存目录（相对工作区根目录；未打开工作区时使用用户目录下的 .lingcha/code）。"
+        },
+        "lingcha.defaultLanguage": {
+          "type": "string",
+          "enum": [
+            "",
+            "java",
+            "python3",
+            "python",
+            "cpp",
+            "c",
+            "javascript",
+            "typescript",
+            "golang",
+            "rust",
+            "csharp",
+            "kotlin",
+            "swift"
+          ],
+          "enumItemLabels": [
+            "每次询问",
+            "Java",
+            "Python3",
+            "Python (2.7)",
+            "C++",
+            "C",
+            "JavaScript",
+            "TypeScript",
+            "Go",
+            "Rust",
+            "C#",
+            "Kotlin",
+            "Swift"
+          ],
+          "default": "",
+          "description": "打开题目时默认使用的语言；为空时沿用上次使用的语言，首次打开时询问一次。"
+        },
+        "lingcha.hideSolved": {
+          "type": "boolean",
+          "default": false,
+          "description": "在题单树中隐藏已通过（AC）的题目。"
+        },
+        "lingcha.openDescriptionBeside": {
+          "type": "boolean",
+          "default": true,
+          "description": "打开题目时在右侧显示题目描述。"
+        }
+      }
+    }
+  }
+}
