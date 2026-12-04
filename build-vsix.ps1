@@ -10,9 +10,9 @@ if (Test-Path $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path (Join-Path $stage "extension") | Out-Null
 Copy-Item -Path (Join-Path $src "*") -Destination (Join-Path $stage "extension") -Recurse -Force
 Get-ChildItem -Path (Join-Path $stage "extension" "*.vsix") | Remove-Item -Force
-Remove-Item -LiteralPath (Join-Path $stage "extension" ".gitignore") -Force -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath (Join-Path $stage "extension" "install.ps1") -Force -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath (Join-Path $stage "extension" "build-vsix.ps1") -Force -ErrorAction SilentlyContinue
+foreach ($skip in @(".git", ".gitignore", "install.ps1", "build-vsix.ps1")) {
+    Remove-Item -LiteralPath (Join-Path $stage "extension" $skip) -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 $manifest = @"
 <?xml version="1.0" encoding="utf-8"?>

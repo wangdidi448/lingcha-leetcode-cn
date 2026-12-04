@@ -139,8 +139,17 @@ function activate(context) {
             await progress('正在加载题目…', async () => {
                 const q = await api.question(node.p.slug);
                 problem.showDescription(q, node);
-                const lang = await chooseLanguage(q, langSlug);
+                if (problem.isPaidOnly(q)) {
+                    void vscode.window.showInformationMessage(`${q.questionFrontendId}. ${q.translatedTitle || q.title} 是力扣会员专享题目，插件拿不到题面和代码模板，已跳过生成代码。`);
+                    return;
+                }
+                let lang = await chooseLanguage(q, langSlug);
                 if (!lang) { return; }
+                const r = problem.resolveLang(q, lang);
+                if (r.changed) {
+                    void vscode.window.showInformationMessage(`该题不支持 ${problem.langLabel(lang)}，已改用 ${problem.langLabel(r.lang)}。`);
+                    lang = r.lang;
+                }
                 await problem.generateFile(q, lang, node);
             });
         } catch (e) { showError('打开题目', e); }
@@ -150,6 +159,11 @@ function activate(context) {
         if (!node || !node.p) { return; }
         try {
             const q = await api.question(node.p.slug);
+            if (problem.isPaidOnly(q)) {
+                problem.showDescription(q, node);
+                void vscode.window.showInformationMessage(`${q.questionFrontendId}. ${q.translatedTitle || q.title} 是力扣会员专享题目，插件拿不到题面和代码模板。`);
+                return;
+            }
             const lang = await problem.pickLanguage(q, '用哪种语言打开 ' + node.p.title + '？');
             if (!lang) { return; }
             if (!vscode.workspace.getConfiguration('lingcha').get('defaultLanguage', '')) {

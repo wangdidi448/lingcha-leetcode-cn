@@ -104,6 +104,10 @@ build-vsix.ps1     打包 VSIX 并安装（Windows）
 
 * 登录只支持扫码和 Cookie，不支持账号密码（力扣密码登录带滑块验证码，接口无法稳定调用）。
 
+* 力扣会员专享题目（题单树中标 🔒 会员题）在未开通会员时拿不到题面和代码模板，插件里只显示提示，不生成代码文件。
+
+* 默认语言不适用的题（如 SQL 题没有 Python/Java 模板）会自动改用该题支持的第一个语言（SQL 题 → MySQL），并在右下角提示。
+
 * 依赖 [leetcode.cn](https://leetcode.cn) 的 Web 接口，接口变动时可能失效；遇到问题欢迎提 Issue。
 
 * 只支持 [leetcode.cn](https://leetcode.cn)（中国站），不支持 [leetcode.com](https://leetcode.com)。

@@ -2,7 +2,7 @@
   "name": "leetcode-cn",
   "displayName": "灵茶题单 · LeetCode CN",
   "description": "灵茶山艾府题单（12 个题单 / 2700+ 题）+ leetcode.cn 登录、题面预览、代码生成、测试与提交，一站式刷题。",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "publisher": "lingcha",
   "license": "MIT",
   "repository": {
@@ -212,11 +212,6 @@
       ],
       "view/item/context": [
         {
-          "command": "lingcha.openWith",
-          "when": "view == lingcha.lists && viewItem =~ /problem/",
-          "group": "inline@1"
-        },
-        {
           "command": "lingcha.openInBrowser",
           "when": "view == lingcha.lists && viewItem =~ /problem/",
           "group": "inline@2"
@@ -225,6 +220,11 @@
           "command": "lingcha.showSubmissionsOf",
           "when": "view == lingcha.lists && viewItem =~ /problem/",
           "group": "inline@3"
+        },
+        {
+          "command": "lingcha.openWith",
+          "when": "view == lingcha.lists && viewItem =~ /problem/",
+          "group": "1_lingcha@0"
         },
         {
           "command": "lingcha.showSolution",
