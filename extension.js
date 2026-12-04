@@ -235,12 +235,13 @@ function activate(context) {
                 const meta = all[slug];
                 const q = await api.question(slug);
                 const questionId = meta ? meta.id : q.questionId;
+                const dataInput = q.exampleTestcases || q.sampleTestCase || '';
                 const r = await api.run({
                     slug, questionId, lang: info.lang, code: doc.getText(), submit,
-                    dataInput: q.exampleTestcases || q.sampleTestCase || '',
+                    dataInput,
                 });
                 log(`${submit ? '提交' : '运行'}结果：` + JSON.stringify(r).slice(0, 4000));
-                result.show(q, r, submit);
+                result.show(q, r, submit, submit ? '' : dataInput);
                 if (submit) { await loadProblems(true); }
             });
         } catch (e) { showError(submit ? '提交' : '运行', e); }
